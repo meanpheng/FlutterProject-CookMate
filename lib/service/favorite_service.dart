@@ -6,8 +6,9 @@ class FavoriteService {
 
   // Add recipe to favorites
   void addFavorite(Recipe recipe) {
+    final normalizedName = recipe.name.trim().toLowerCase();
     bool alreadySaved = _favorites.any(
-      (item) => item.recipe.name == recipe.name,
+      (item) => item.recipe.name.trim().toLowerCase() == normalizedName,
     );
 
     if (!alreadySaved) {
@@ -22,15 +23,17 @@ class FavoriteService {
 
   // Remove recipe from favorites
   void removeFavorite(String recipeName) {
+    final normalizedName = recipeName.trim().toLowerCase();
     _favorites.removeWhere(
-      (item) => item.recipe.name == recipeName,
+      (item) => item.recipe.name.trim().toLowerCase() == normalizedName,
     );
   }
 
   // Check whether recipe is favorite
   bool isFavorite(Recipe recipe) {
+    final normalizedName = recipe.name.trim().toLowerCase();
     return _favorites.any(
-      (item) => item.recipe.name == recipe.name,
+      (item) => item.recipe.name.trim().toLowerCase() == normalizedName,
     );
   }
 

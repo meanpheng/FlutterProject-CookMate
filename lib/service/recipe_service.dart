@@ -6,7 +6,6 @@ import '../model/pantry_item.dart';
 import '../model/recipe_match.dart';
 
 class RecipeService {
-
   // Get all recipes from data folder
   List<Recipe> getAllRecipes() {
     return List.unmodifiable(RecipeData.recipes);
@@ -24,8 +23,8 @@ class RecipeService {
     return recipe.allergens.any(
       (recipeAllergy) => userAllergies.any(
         (userAllergy) =>
-            recipeAllergy.name.toLowerCase() ==
-            userAllergy.name.toLowerCase(),
+            recipeAllergy.name.trim().toLowerCase() ==
+            userAllergy.name.trim().toLowerCase(),
       ),
     );
   }
@@ -34,15 +33,15 @@ class RecipeService {
   List<RecipeMatch> findMatches({
     required List<PantryItem> pantryItems,
     required List<Allergen> allergies,
-    required MealType mealType,
+    MealType? mealType,
   }) {
     List<RecipeMatch> results = [];
 
-    // Get recipes for selected meal time
-    List<Recipe> mealRecipes = getRecipesByMealType(mealType);
+    final mealRecipes = mealType == null
+        ? getAllRecipes()
+        : getRecipesByMealType(mealType);
 
     for (Recipe recipe in mealRecipes) {
-
       // Skip recipes that contain user's allergies
       if (_hasAllergy(recipe, allergies)) {
         continue;
@@ -55,8 +54,8 @@ class RecipeService {
       for (Ingredient ingredient in recipe.ingredients) {
         bool hasIngredient = pantryItems.any(
           (item) =>
-              item.ingredient.name.toLowerCase() ==
-              ingredient.name.toLowerCase(),
+              item.ingredient.name.trim().toLowerCase() ==
+              ingredient.name.trim().toLowerCase(),
         );
 
         if (hasIngredient) {
@@ -79,11 +78,14 @@ class RecipeService {
     }
 
     // Show recipes with more matching ingredients first
-    results.sort(
-      (a, b) => b.matchedIngredients.length.compareTo(
+    results.sort((a, b) {
+      final matchComparison = b.matchedIngredients.length.compareTo(
         a.matchedIngredients.length,
-      ),
-    );
+      );
+      return matchComparison == 0
+          ? a.recipe.name.compareTo(b.recipe.name)
+          : matchComparison;
+    });
 
     return results;
   }

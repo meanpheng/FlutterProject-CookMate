@@ -11,16 +11,18 @@ class Recipe {
   final String description;
   final int cookingTimeMinute;
   final MealType mealtype;
+  final int servings;
+  final List<String> instructure;
 
   // ingredients and allergens is when them optional add it in new list
-  Recipe({
+ const Recipe({
     required this.name,
-    List<Ingredient>? ingredients,
-    List<Allergen>? allergens,
-    required this.description, 
-    required this.cookingTimeMinute, 
+    required this.ingredients,
+    required this.allergens,
+    required this.description,
+    required this.cookingTimeMinute,
     required this.mealtype,
-  }) : ingredients = ingredients ?? [],
-       allergens = allergens ?? [];
-  
+    required this.servings,
+    required this.instructure,
+  });
 }

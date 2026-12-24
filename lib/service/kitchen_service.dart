@@ -8,10 +8,12 @@ class KitchenService {
 
   // Add ingredient to pantry
   void addPantryItem(Ingredient ingredient) {
+    final normalizedName = ingredient.name.trim().toLowerCase();
+    if (normalizedName.isEmpty) return;
+
     bool alreadyExists = _pantryItems.any(
       (item) =>
-          item.ingredient.name.toLowerCase() ==
-          ingredient.name.toLowerCase(),
+          item.ingredient.name.trim().toLowerCase() == normalizedName,
     );
 
     if (!alreadyExists) {
@@ -23,10 +25,10 @@ class KitchenService {
 
   // Remove ingredient from pantry
   void removePantryItem(String ingredientName) {
+    final normalizedName = ingredientName.trim().toLowerCase();
     _pantryItems.removeWhere(
       (item) =>
-          item.ingredient.name.toLowerCase() ==
-          ingredientName.toLowerCase(),
+          item.ingredient.name.trim().toLowerCase() == normalizedName,
     );
   }
 
@@ -35,22 +37,25 @@ class KitchenService {
     return List.unmodifiable(_pantryItems);
   }
 
-  // Add allergy
-  void addAllergy(Allergen allergy) {
-    bool alreadyExists = _allergies.any(
-      (item) =>
-          item.name.toLowerCase() == allergy.name.toLowerCase(),
+  // Add allergy note make it to optional
+  void addAllergy(Allergen? allergy) {
+    if (allergy == null) return;
+
+    final normalizedName = allergy.name.trim().toLowerCase();
+    if (normalizedName.isEmpty) return;
+
+    final alreadyExists = _allergies.any(
+      (item) => item.name.trim().toLowerCase() == normalizedName,
     );
 
-    if (!alreadyExists) {
-      _allergies.add(allergy);
-    }
+    if (!alreadyExists) _allergies.add(allergy);
   }
 
   // Remove allergy
   void removeAllergy(String allergyName) {
+    final normalizedName = allergyName.trim().toLowerCase();
     _allergies.removeWhere(
-      (item) => item.name.toLowerCase() == allergyName.toLowerCase(),
+      (item) => item.name.trim().toLowerCase() == normalizedName,
     );
   }
 

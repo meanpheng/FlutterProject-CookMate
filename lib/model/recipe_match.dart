@@ -9,11 +9,12 @@ class RecipeMatch {
   final List<Ingredient> matchedIngredients ;
   final List<Ingredient> missingIngredients;
 
-  RecipeMatch({
+  const RecipeMatch({
     required this.recipe,
     this.matchedIngredients = const [],
     this.missingIngredients = const [],
   });
 
+   // It returns the number of matched ingredients.
   int get isFullMatch => matchedIngredients.length;
 }
